@@ -1,0 +1,289 @@
+:root {
+    --primary-color: #2563eb;
+    --danger-color: #dc2626;
+    --success-color: #16a34a;
+    --text-color: #1f2937;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+
+    /* Event Colors */
+    --holiday-bg: #fee2e2;
+    --holiday-text: #991b1b;
+    --patron-bg: #f3e8ff;
+    --patron-text: #6b21a8;
+    --ord-bg: #dbeafe;
+    --ord-text: #1e40af;
+    --extra-bg: #dcfce7;
+    --extra-text: #166534;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+/* Configuration Panel */
+.config-panel {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.config-group {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.config-group:last-child {
+    border-bottom: none;
+}
+
+.config-group h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: var(--text-color);
+}
+
+.input-row,
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+input[type="number"],
+input[type="date"] {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+button.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+button.primary:hover {
+    background-color: #1d4ed8;
+}
+
+button.danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+button.danger:hover {
+    background-color: #b91c1c;
+}
+
+button.secondary {
+    background-color: #4b5563;
+    color: white;
+}
+
+button.secondary:hover {
+    background-color: #374151;
+}
+
+button.ok-btn {
+    background-color: var(--success-color);
+    color: white;
+    padding: 8px 12px;
+}
+
+button.ok-btn:hover {
+    background-color: #15803d;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Legend */
+.legend {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.legend h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.legend-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.color-box.holiday {
+    background-color: var(--holiday-bg);
+    border: 1px solid var(--holiday-text);
+}
+
+.color-box.patron {
+    background-color: var(--patron-bg);
+    border: 1px solid var(--patron-text);
+}
+
+.color-box.ordinary {
+    background-color: var(--ord-bg);
+    border: 1px solid var(--ord-text);
+}
+
+.color-box.extra {
+    background-color: var(--extra-bg);
+    border: 1px solid var(--extra-text);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.month-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    page-break-inside: avoid;
+}
+
+.month-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+    font-size: 1.2rem;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.day-header {
+    font-weight: 600;
+    padding: 5px 0;
+    color: #6b7280;
+}
+
+.day {
+    padding: 8px 2px;
+    border-radius: 4px;
+    position: relative;
+}
+
+.day:not(.empty):hover {
+    background-color: #f9fafb;
+}
+
+/* Day Styles */
+.day.holiday {
+    background-color: var(--holiday-bg);
+    color: var(--holiday-text);
+    font-weight: 600;
+}
+
+.day.patron {
+    background-color: var(--patron-bg);
+    color: var(--patron-text);
+    font-weight: 600;
+}
+
+.day.exam-ordinary {
+    background-color: var(--ord-bg);
+    color: var(--ord-text);
+}
+
+.day.exam-extra {
+    background-color: var(--extra-bg);
+    color: var(--extra-text);
+}
+
+/* Priority Handling (CSS Cascade) */
+/* If a day is both holiday and exam, we generally want to see it's a holiday, 
+   BUT for exams we specifically exclude holidays in JS. 
+   However, if logic fails, these rules help. */
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .calendar-grid {
+        gap: 10px;
+    }
+
+    .month-card {
+        box-shadow: none;
+        border: 1px solid #eee;
+    }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Festività Italiane</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="no-print">
+            <h1>APPELLI UNIVERSITA' DI PISA - DIPARTIMENTO INFORMATICA</h1>
+
+            <div class="config-panel">
+                <!-- Year Selection -->
+                <div class="config-group">
+                    <h3>Impostazioni Generali</h3>
+                    <div class="input-row">
+                        <label for="year-select">Anno:</label>
+                        <input type="number" id="year-select" min="1900" max="2100" value="2025">
+                        <button id="year-ok-btn" class="ok-btn">OK</button>
+                    </div>
+                </div>
+
+                <!-- Ordinary Exams -->
+                <div class="config-group">
+                    <h3>Appelli Ordinari (Azzurro)</h3>
+                    <div class="date-range">
+                        <label>1° Appello:</label>
+                        <input type="date" id="ord-1-start"> al <input type="date" id="ord-1-end">
+                        <button class="ok-btn" data-type="ord">OK</button>
+                    </div>
+                    <div class="date-range">
+                        <label>2° Appello:</label>
+                        <input type="date" id="ord-2-start"> al <input type="date" id="ord-2-end">
+                        <button class="ok-btn" data-type="ord">OK</button>
+                    </div>
+                    <div class="date-range">
+                        <label>3° Appello:</label>
+                        <input type="date" id="ord-3-start"> al <input type="date" id="ord-3-end">
+                        <button class="ok-btn" data-type="ord">OK</button>
+                    </div>
+                </div>
+
+                <!-- Extraordinary Exams -->
+                <div class="config-group">
+                    <h3>Appelli Straordinari (Verde - Studenti Lavoratori)</h3>
+                    <div class="date-range">
+                        <label>1° Appello:</label>
+                        <input type="date" id="extra-1-start"> al <input type="date" id="extra-1-end">
+                        <button class="ok-btn" data-type="extra">OK</button>
+                    </div>
+                    <div class="date-range">
+                        <label>2° Appello:</label>
+                        <input type="date" id="extra-2-start"> al <input type="date" id="extra-2-end">
+                        <button class="ok-btn" data-type="extra">OK</button>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button id="generate-btn" class="primary">Aggiorna Calendario</button>
+                    <button id="reset-btn" class="danger">RESET</button>
+                    <button id="save-btn" class="secondary">Salva Dati</button>
+                    <button id="load-btn" class="secondary">Carica Dati</button>
+                    <button id="print-btn" class="secondary">Stampa / PDF</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Legend -->
+        <div id="legend" class="legend">
+            <h3>Legenda</h3>
+            <div class="legend-items">
+                <div class="legend-item"><span class="color-box holiday"></span> Festività Nazionale / Domenica</div>
+                <div class="legend-item"><span class="color-box patron"></span> Santo Patrono (Pisa/Pistoia)</div>
+                <div class="legend-item"><span class="color-box ordinary"></span> Appello Ordinario</div>
+                <div class="legend-item"><span class="color-box extra"></span> Appello Straordinario (Studenti
+                    Lavoratori)</div>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="calendar-container" class="calendar-grid">
+            <!-- Calendar months will be generated here -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
